@@ -1,0 +1,15 @@
+name = "karatas-alcipan"
+compatibility_date = "2024-01-01"
+pages_build_output_dir = "./dist"
+
+[build]
+command = "npm run build"
+
+[[build.environment]]
+name = "NODE_VERSION"
+value = "20"
+
+# Custom domain will be configured in Cloudflare Dashboard
+# [routes]
+# pattern = "karatasalcipan.com/*"
+# zone_name = "karatasalcipan.com"

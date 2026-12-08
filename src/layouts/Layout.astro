@@ -1,0 +1,109 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  canonicalURL?: string;
+}
+
+const {
+  title,
+  description = "Karataş Alçıpan & Asma Tavan - Gaziantep'te profesyonel asma tavan, alçıpan, dekorasyon ve iç mekan çözümleri. 20+ yıl deneyim, ücretsiz keşif ve keşif.",
+  ogImage = "/og-image.jpg",
+  canonicalURL = "https://karatasalcipan.com",
+} = Astro.props;
+
+const siteName = "Karataş Alçıpan & Asma Tavan";
+const phone = "0544 696 94 59";
+const phoneHref = "tel:+905446969459";
+const address = "Mücahitler Mah. 52049 Sk. Güneydoğu İş Merkezi Bina no:10 Kat:7 No:08, 27500 Şehitkamil/Gaziantep";
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <title>{title} | {siteName}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ed8925" />
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content="tr_TR" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    
+    <!-- Canonical -->
+    <link rel="canonical" href={canonicalURL} />
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Fonts -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Karataş Alçıpan & Asma Tavan",
+      "image": ogImage,
+      "telephone": "+905446969459",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Mücahitler Mah. 52049 Sk. Güneydoğu İş Merkezi Bina no:10 Kat:7 No:08",
+        "addressLocality": "Gaziantep",
+        "addressRegion": "Şehitkamil",
+        "postalCode": "27500",
+        "addressCountry": "TR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.0662,
+        "longitude": 37.3833
+      },
+      "url": canonicalURL,
+      "priceRange": "₺₺",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "08:00",
+          "closes": "19:00"
+        }
+      ],
+      "serviceType": ["Asma Tavan", "Alçıpan", "Bölme Duvar", "Gergi Tavan", "İç Dekorasyon", "TV Üniteleri", "Gizli Işık Sistemleri"],
+      "areaServed": {
+        "@type": "City",
+        "name": "Gaziantep"
+      }
+    })} />
+  </head>
+  <body class="gradient-bg min-h-screen flex flex-col">
+    <slot />
+    
+    <!-- Service Worker Registration for PWA -->
+    <script is:inline>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>

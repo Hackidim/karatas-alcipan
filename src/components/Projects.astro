@@ -1,0 +1,142 @@
+---
+const projects = [
+  {
+    id: 1,
+    title: "Konut Projesi - Şehitkamil",
+    category: "Asma Tavan & Alçıpan",
+    area: "180 m²",
+    duration: "12 Gün",
+    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&h=600&fit=crop",
+    features: ["Knauf Asma Tavan", "Nemli Alan Alçıpanı", "Gizli LED Aydınlatma", "Akustik Perforasyon"],
+  },
+  {
+    id: 2,
+    title: "Ofis Binası - Gaziantep OSB",
+    category: "Bölme Duvar & Asma Tavan",
+    area: "450 m²",
+    duration: "18 Gün",
+    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=600&fit=crop",
+    features: ["Ses Yalıtımlı Bölme Duvar", "Metal Çatı Sistemi", "Cam Kapı Entegrasyonu", "Veri/Elektrik Geçişleri"],
+  },
+  {
+    id: 3,
+    title: "Villa Dekorasyon - Şahinbey",
+    category: "Dekoratif Tavan & TV Ünitesi",
+    area: "320 m²",
+    duration: "25 Gün",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop",
+    features: ["Gergi Tavan (Parlak)", "Özel Tasarım TV Ünitesi", "Dekoratif Stropiyer", "RGB LED Sistemleri"],
+  },
+  {
+    id: 4,
+    title: "Mağaza Tasarımı - Karataş",
+    category: "Asma Tavan & Gergi Tavan",
+    area: "120 m²",
+    duration: "8 Gün",
+    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=600&fit=crop",
+    features: ["Microperforeli Asma Tavan", "Baskılı Gergi Tavan", "Spot & Çizgisel Aydınlatma", "Yangın Dayanıklı Plaka"],
+  },
+  {
+    id: 5,
+    title: "Eğitim Kurumu - Nizip",
+    category: "Akustik Tavan & Alçıpan",
+    area: "600 m²",
+    duration: "30 Gün",
+    image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&h=600&fit=crop",
+    features: ["Akustik Asma Tavan (NRC 0.85)", "Sınıf Duvarları Alçıpan", "Yangın Kollar (REI 120)", "Hızlı Montaj Sistemi"],
+  },
+  {
+    id: 6,
+    title: "Restoran İç Mekan - Karkamış",
+    category: "Gergi Tavan & Dekorasyon",
+    area: "200 m²",
+    duration: "15 Gün",
+    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&h=600&fit=crop",
+    features: ["Translisan Gergi Tavan", "Arka Aydınlatmalı Tavan", "Özel Desen Baskı", "Nem & Isı Dayanıklı"],
+  },
+];
+---
+
+<section id="projeler" class="section gradient-bg" aria-labelledby="projects-title">
+  <div class="container-custom">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-primary-50 text-primary-700 text-sm font-medium mb-4">Gerçekleşen Projeler</span>
+      <h2 id="projects-title" class="section-title">Seçilmiş Referanslarımız</h2>
+      <p class="section-subtitle">
+        Gaziantep ve çevresinde tamamladığımız 200+ projeden bazılarları. Her proje, kalite standartlarımızın ve müşteri memnuniyetimizin kanıtıdır.
+      </p>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" role="list">
+      {projects.map((project, index) => (
+        <article class="card group relative overflow-hidden" role="listitem" style={{ animationDelay: `${index * 100}ms` }}>
+          <!-- Image -->
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img 
+              src={project.image} 
+              alt={`${project.title} - ${project.category} projesi`}
+              loading={index < 3 ? "eager" : "lazy"}
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true" />
+            
+            <!-- Category Badge -->
+            <div class="absolute top-4 left-4 z-10">
+              <span class="px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-sm text-gray-900 text-xs font-medium shadow-lg">
+                {project.category}
+              </span>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+              <div class="px-3 py-1.5 rounded-lg bg-white/95 backdrop-blur-sm text-sm font-medium text-gray-900 shadow-lg flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                {project.area}
+              </div>
+              <div class="px-3 py-1.5 rounded-lg bg-white/95 backdrop-blur-sm text-sm font-medium text-gray-900 shadow-lg flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                {project.duration}
+              </div>
+            </div>
+          </div>
+          
+          <!-- Content -->
+          <div class="p-6">
+            <h3 class="font-display font-bold text-xl text-gray-900 mb-2">{project.title}</h3>
+            
+            <ul class="space-y-2 mb-6" role="list">
+              {project.features.map(feature => (
+                <li class="flex items-center gap-2 text-sm text-gray-600">
+                  <svg class="w-4 h-4 text-primary-500 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            
+            <button class="btn-outline w-full justify-center group-hover:bg-primary-50" aria-label={`${project.title} projesi detayları`}>
+              Proje Detayları
+              <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- View All CTA -->
+    <div class="text-center mt-16">
+      <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
+        Daha fazla referans projemizi incelemek ve benzer işlerimizi görmek için iletişime geçin. Size en yakın bölgedeki tamamlanmış projelerimizi gösterebiliriz.
+      </p>
+      <a href="#iletisim" class="btn-primary inline-flex px-8 py-4 text-lg">
+        Tüm Projeleri Gör
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+{
+  "name": "karatas-alcipan",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Karataş Alçıpan & Asma Tavan - Gaziantep Profesyonel İç Mekan Çözümleri",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev --port 3000 --host",
+    "build": "astro build && node scripts/generate-sitemap.js",
+    "preview": "astro preview --port 4321",
+    "astro": "astro",
+    "deploy": "npm run build && wrangler pages deploy ./dist --project-name=karatas-alcipan",
+    "cf:login": "wrangler login",
+    "cf:deploy": "wrangler pages deploy ./dist --project-name=karatas-alcipan",
+    "check": "astro check",
+    "lint": "eslint src --ext .astro,.js,.ts",
+    "format": "prettier --write src/"
+  },
+  "devDependencies": {
+    "@rollup/wasm-node": "^4.70.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "wrangler": "^3.80.0"
+  },
+  "dependencies": {
+    "astro": "^6.0.0"
+  }
+}

@@ -1,0 +1,130 @@
+---
+const services = [
+  {
+    id: "asma-tavan",
+    title: "Asma Tavan Sistemleri",
+    description: "Knauf, Gyproc, Alüminyum ve ahşap asma tavan sistemlerinde profesyonel montaj. Akustik, yangın dayanıklı ve estetik çözümler.",
+    icon: "ceiling",
+    features: ["Knauf & Gyproc Sistemleri", "Akustik Perforasyon", "Yangın Dayanıklı (REI 60-120)", "Gizli Tesisat Geçişi", "LED Aydınlatma Entegrasyonu"],
+    badge: "En Popüler"
+  },
+  {
+    id: "alcipan",
+    title: "Alçıpan Uygulama",
+    description: "Standart ve su geçirmez alçıpan plaka montajı. Düzgün yüzeyler, köşe profilleri ve boyaya hazır mükemmel bitim.",
+    icon: "wall",
+    features: ["Standart & Nemli Alan Alçıpanı", "Köşe & Bağlantı Profilleri", "Su Geçirmez Uygulama (Yüzeyler)", "Pırlantı & Satin Bitim", "Hızlı Kurma Süreci"],
+    badge: "Temel Hizmet"
+  },
+  {
+    id: "bolme-duvar",
+    title: "Bölme Duvar & Cephe",
+    description: "Hafif, taşınabilir ve ses yalıtımlı bölme duvar sistemleri. Ofis, ev ve ticari alanlarda hızlı alan ayırma.",
+    icon: "divider",
+    features: ["Metal & Ahşap Çatı Sistemi", "Çift Plakalı Ses Yalıtımı", "Cam & Ahşap Kapı Entegrasyonu", "Tesisat & Veri Kablo Geçişi", "Sökülüp Taşınabilir Yapı"],
+    badge: "Esnek Çözüm"
+  },
+  {
+    id: "geri-tavan",
+    title: "Gergi Tavan (Stretch Ceiling)",
+    description: "PVC bazlı gergi tavan sistemleri. Su geçirmez, anti-bakteriyel, 100+ renk ve baskı seçeneği ile modern estetik.",
+    icon: "stretch",
+    features: ["Su Geçirmez & Anti-Bakteriyel", "Mat, Parlak, Saten, Translisan", "Fotoğraf Baskılı Tavan", "3D Etkili Yüzeyler", "10 Yıl Garanti"],
+    badge: "Modern Seçenek"
+  },
+  {
+    id: "tv-unitesi",
+    title: "TV Üniteleri & Nisler",
+    description: "Alçıpan ve ahşap malzemelerle özel tasarım TV üniteleri, nitşeler ve dekoratif duvar kaplamaları.",
+    icon: "tv",
+    features: ["Özel Tasarım & Ölçü", "Gizli Kablo Yönetimi", "LED & RGB Aydınlatma", "Ahşap / MDF / Alçıpan Seçenekleri", "Depolama & Raf Çözümleri"],
+    badge: "Dekoratif"
+  },
+  {
+    id: "ic-dekorasyon",
+    title: "İç Dekorasyon & Detaylar",
+    description: "Stropiyer, çita, lambri, göbek, bordür ve özel dekoratif detaylarla mekanlarınıza karakter katan son dokunuşlar.",
+    icon: "decor",
+    features: ["Polimer & Stropiyer Çitalar", "Dekoratif Tavan Göbekleri", "LED'li Çita & Bordür Sistemleri", "Lambri & Payanda Uygulamaları", "Özel Desen & Motif Çalışmaları"],
+    badge: "Detay Odaklı"
+  },
+];
+
+const icons = {
+  ceiling: <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 22V12M15 22V12"/></svg>,
+  wall: <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v16M4 4h16M4 4l16 16"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 8h8M8 12h8M8 16h8"/></svg>,
+  divider: <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12h18M3 6h18M3 18h18"/></svg>,
+  stretch: <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 8V4a2 2 0 012-2h12a2 2 0 012 2v4M4 16v4a2 2 0 002 2h12a2 2 0 002-2v-4"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 8v8M16 8v8"/></svg>,
+  tv: <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>,
+  decor: <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17a4 4 0 01-4-4v-2"/></svg>,
+};
+---
+
+<section id="hizmetler" class="section bg-white" aria-labelledby="services-title">
+  <div class="container-custom">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-primary-50 text-primary-700 text-sm font-medium mb-4 animate-fade-in">Hizmetlerimiz</span>
+      <h2 id="services-title" class="section-title animate-slide-up">Uzmanlık Alanlarımız</h2>
+      <p class="section-subtitle animate-slide-up animate-delay-100">
+        İnşaat ve dekorasyon sektöründe 20+ yıllık deneyimimizle, projenizin her aşamasında kaliteli, estetik ve dayanıklı çözümler sunuyoruz.
+      </p>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" role="list">
+      {services.map((service, index) => (
+        <article class="card group relative overflow-hidden" role="listitem" style={{ animationDelay: `${index * 100}ms` }}>
+          <!-- Icon & Badge -->
+          <div class="absolute top-6 right-6 z-10">
+            <span class="inline-block px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-medium border border-primary-100">
+              {service.badge}
+            </span>
+          </div>
+          
+          <div class="p-6 lg:p-8">
+            <div class="w-14 h-14 rounded-xl bg-primary-50 flex items-center justify-center text-primary-600 mb-6 group-hover:bg-primary-100 group-hover:text-primary-700 transition-all duration-300">
+              {icons[service.icon as keyof typeof icons]}
+            </div>
+            
+            <h3 class="font-display font-bold text-xl text-gray-900 mb-3">{service.title}</h3>
+            <p class="text-gray-600 leading-relaxed mb-6">{service.description}</p>
+            
+            <!-- Features -->
+            <ul class="space-y-2.5 mb-6" role="list">
+              {service.features.map(feature => (
+                <li class="flex items-start gap-2.5 text-sm text-gray-600">
+                  <svg class="w-5 h-5 text-primary-500 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+            
+            <a href="#iletisim" class="btn-outline w-full justify-center group-hover:bg-primary-50 group-hover:border-primary-700">
+              Detaylı Bilgi Al
+              <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+          
+          <!-- Hover Glow Effect -->
+          <div class="absolute inset-0 bg-gradient-to-t from-primary-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" aria-hidden="true" />
+        </article>
+      ))}
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-16 animate-fade-in">
+      <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
+        Projeniz için hangi hizmetlere ihtiyacınız varsa, ücretsiz keşif ve keşif randevusu için hemen bizimle iletişime geçin.
+      </p>
+      <a href="#iletisim" class="btn-primary inline-flex px-8 py-4 text-lg">
+        Ücretsiz Keşif Talebi
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

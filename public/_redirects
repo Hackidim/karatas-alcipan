@@ -1,0 +1,16 @@
+# Cloudflare Pages Redirects
+# SPA fallback for client-side routing (if needed)
+/* /index.html 200
+
+# Legacy URLs (if migrating from old site)
+/hizmetler /#hizmetler 301
+/projeler /#projeler 301
+/hakkimizda /#hakkimizda 301
+/iletisim /#iletisim 301
+/anasayfa / 301
+/index.html / 301
+
+# Trailing slash normalization
+/*/ /* 301
+
+# Security headers are handled via _headers file

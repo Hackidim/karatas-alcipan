@@ -1,0 +1,17 @@
+# Karataş Alçıpan & Asma Tavan - Robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://karatasalcipan.com/sitemap-index.xml
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 10
+
+# Disallow admin/private paths
+Disallow: /admin/
+Disallow: /api/
+Disallow: /_astro/
+Disallow: /node_modules/
+Disallow: /package.json
+Disallow: /package-lock.json
