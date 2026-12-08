@@ -18,13 +18,13 @@
     "lint": "eslint src --ext .astro,.js,.ts",
     "format": "prettier --write src/"
   },
-  "devDependencies": {
-    "@rollup/wasm-node": "^4.70.1",
-    "@tailwindcss/vite": "^4.3.5",
-    "tailwindcss": "^4.3.5",
-    "wrangler": "^3.80.0"
-  },
   "dependencies": {
-    "astro": "^6.0.0"
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0",
+    "postcss": "^8.4.35",
+    "autoprefixer": "^10.4.17",
+    "wrangler": "^3.80.0"
   }
 }
